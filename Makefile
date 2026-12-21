@@ -1,7 +1,7 @@
 DOTFILES_ROOT := $(shell pwd)
 
-all: bash zsh brew bin git editorconfig defaults
-.PHONY: bash zsh brew bin git editorconfig defaults
+all: bash zsh brew bin git defaults
+.PHONY: bash zsh brew bin git defaults
 
 brew:
 	ln -fs $(DOTFILES_ROOT)/brew/Brewfile ${HOME}/.Brewfile
@@ -13,9 +13,6 @@ bin:
 git:
 	ln -fs $(DOTFILES_ROOT)/git/.gitconfig ${HOME}/.gitconfig
 	ln -fs $(DOTFILES_ROOT)/git/.gitignore ${HOME}/.gitignore
-
-editorconfig:
-	ln -fs $(DOTFILES_ROOT)/editorconfig/.editorconfig ${HOME}/.editorconfig
 
 defaults:
 	defaults write -g KeyRepeat -int 1
